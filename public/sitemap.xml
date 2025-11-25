@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd
+        http://www.google.com/schemas/sitemap-image/1.1
+        http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
+  
+  <!-- Home Page - Best Wedding Photographer Gujarat -->
+  <url>
+    <loc>https://lvclicks.com/</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lvclicks.com/images/lv2-removebg-preview.png</image:loc>
+      <image:title>Lv Clicks Photography Logo</image:title>
+      <image:caption>Best Wedding Photographer in Vadodara, Gujarat</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- About Page - Photographer Vadodara -->
+  <url>
+    <loc>https://lvclicks.com/about</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Gallery Page - Wedding Photos Gujarat -->
+  <url>
+    <loc>https://lvclicks.com/gallery</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Contact Page - Book Photographer Vadodara -->
+  <url>
+    <loc>https://lvclicks.com/contact</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+</urlset>
+

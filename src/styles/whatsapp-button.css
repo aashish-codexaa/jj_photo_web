@@ -1,0 +1,144 @@
+/* Floating WhatsApp Button */
+
+.whatsapp-floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 8px 30px rgba(37, 211, 102, 0.5),
+    0 0 0 0 rgba(37, 211, 102, 0.4);
+  transition: all 0.3s ease;
+  z-index: 9999;
+  text-decoration: none;
+  cursor: pointer;
+  animation: whatsappPulse 2s infinite;
+}
+
+@keyframes whatsappPulse {
+  0% {
+    box-shadow: 
+      0 8px 30px rgba(37, 211, 102, 0.5),
+      0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  50% {
+    box-shadow: 
+      0 8px 30px rgba(37, 211, 102, 0.5),
+      0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 
+      0 8px 30px rgba(37, 211, 102, 0.5),
+      0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-floating-btn:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 
+    0 12px 40px rgba(37, 211, 102, 0.6),
+    0 0 0 0 rgba(37, 211, 102, 0.4);
+  animation: none;
+}
+
+.whatsapp-icon {
+  width: 26px;
+  height: 26px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-floating-btn:hover .whatsapp-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Tooltip */
+.whatsapp-tooltip {
+  position: absolute;
+  right: 70px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+}
+
+.whatsapp-tooltip::before {
+  content: '';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 8px;
+  border-color: transparent transparent transparent rgba(0, 0, 0, 0.85);
+}
+
+.whatsapp-floating-btn:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  right: 65px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .whatsapp-floating-btn {
+    width: 48px;
+    height: 48px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .whatsapp-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .whatsapp-tooltip {
+    display: none; /* Hide tooltip on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsapp-floating-btn {
+    width: 45px;
+    height: 45px;
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .whatsapp-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Accessibility */
+.whatsapp-floating-btn:focus {
+  outline: 3px solid rgba(37, 211, 102, 0.5);
+  outline-offset: 3px;
+}
+
+/* GPU Acceleration */
+.whatsapp-floating-btn {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+

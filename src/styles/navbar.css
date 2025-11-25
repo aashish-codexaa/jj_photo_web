@@ -1,0 +1,327 @@
+/* Navbar Styles */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-custom {
+  padding: 20px 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(35, 35, 35, 0.95) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar-custom.scrolled {
+  padding: 15px 0;
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.98) 0%, rgba(30, 30, 30, 0.98) 100%);
+  backdrop-filter: blur(25px) saturate(200%);
+  -webkit-backdrop-filter: blur(25px) saturate(200%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Ensure navbar container stays on top */
+.navbar-custom .container {
+  position: relative;
+  z-index: 10000;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-brand:hover .navbar-logo {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.navbar-brand::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.navbar-brand:hover::before {
+  left: 100%;
+}
+
+.navbar-nav {
+  gap: 30px;
+}
+
+.nav-link {
+  color: var(--text-light) !important;
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  padding: 8px 16px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-color), #d4af37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active::after {
+  width: 100% !important;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 8px;
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+}
+
+.nav-link:hover {
+  color: var(--accent-color) !important;
+}
+
+.nav-link.active {
+  color: var(--accent-color) !important;
+}
+
+/* Ensure only one nav-link can be active at a time */
+.navbar-nav .nav-item .nav-link.active {
+  color: var(--accent-color) !important;
+}
+
+.navbar-nav .nav-item .nav-link:not(.active) {
+  color: var(--text-light) !important;
+}
+
+/* Ensure only active nav-link shows underline */
+.navbar-nav .nav-item .nav-link:not(.active)::after {
+  width: 0 !important;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 8px;
+  position: relative;
+  z-index: 10001;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+.navbar-toggler:hover {
+  background: rgba(212, 175, 55, 0.2);
+  transform: scale(1.05);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Navbar Right Section */
+.navbar-right-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 10000;
+}
+
+/* Instagram Mobile/Tablet - Hidden on Desktop */
+.instagram-mobile {
+  display: none !important;
+}
+
+/* Instagram Desktop - Visible on Desktop */
+.instagram-desktop {
+  display: block;
+}
+
+/* Instagram Icon */
+.instagram-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px !important;
+  position: relative;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 4px 15px rgba(188, 24, 136, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.instagram-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.instagram-link:hover {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(188, 24, 136, 0.5);
+}
+
+.instagram-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.instagram-link:hover::before {
+  left: 100%;
+}
+
+.instagram-link:hover .instagram-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.instagram-link::after {
+  display: none; /* Remove underline animation for icon */
+}
+
+/* Mobile Menu */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.98) 0%, rgba(35, 35, 35, 0.98) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    padding: 25px;
+    margin-top: 15px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 9998;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .navbar-nav {
+    gap: 15px;
+  }
+  
+  .nav-link {
+    padding: 10px 0 !important;
+  }
+  
+  /* Push Instagram + Hamburger to right */
+  .navbar-right-section {
+    margin-left: auto;
+    position: relative;
+    z-index: 10002 !important;
+  }
+  
+  /* Show Instagram outside menu */
+  .instagram-mobile {
+    display: flex !important;
+  }
+  
+  /* Hide Instagram from menu */
+  .instagram-desktop {
+    display: none !important;
+  }
+  
+  .instagram-link {
+    width: 38px;
+    height: 38px;
+    padding: 5px !important;
+    position: relative;
+    z-index: 10003 !important;
+  }
+  
+  .instagram-icon {
+    width: 22px;
+    height: 22px;
+  }
+  
+  /* Ensure toggler button stays on top in mobile */
+  .navbar-toggler {
+    position: relative;
+    z-index: 10004 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .instagram-link {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .instagram-icon {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .navbar-logo {
+    height: 40px;
+  }
+}
+
